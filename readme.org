@@ -1,0 +1,28 @@
+[[file:varden_weather.png]]
+
+* Usage
+
+Get the location in UTM-33, but without decimal numbers. Use https://www.norgeskart.no/.
+
+Add the location to =locations.sh= and use named variable, like below, or use the coordinates directly.
+#+begin_src sh
+source ./locations.sh
+
+python gridvaer.py \
+        --x "$VARDEN_X" \
+        --y "$VARDEN_Y" \
+        --start 2026-03-15 \
+        --end 2026-03-21 \
+        --out varden_weather.png \
+        --interactive
+#+end_src
+
+* 24h forskydning
+Når du laster ned data fra GTS apiet og forsåvidt ved å trykke direkte i kartet, så blir verdiene listet opp litt annerledes i forhold til datoen enn slik det er i kartene:
+Mens kartet for 23. mars 2026 viser forholdene fra kl 07 i dag tidlig til kl 07 i morgen tidlig, er den verdien som har tidsstempelet 23. mars 2026 i de nedlastede dataene gjeldende fra kl 07 i går til 07 i dag. Altså en 24 timers forskyving.
+
+* målerdata
+Nærmeste værstasjon finner du forresten ved å slå på målinger i kartet. Da vil du se hva som er målt. Det beste verktøyet til å laste ned data fra værstasjoner er imidlertid MET sin tjeneste seklima.met.no.
+
+Example:
+https://rim.k8s.met.no/api/v1/observations?sources=SN85450&referenceTime=2026-03-17T15%3A28%3A09Z%2F2026-03-23T16%3A28%3A09Z&elements=wind_speed&timeResolution=hours
